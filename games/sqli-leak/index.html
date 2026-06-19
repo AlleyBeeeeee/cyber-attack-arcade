@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Attack Arcade - SQLi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="arcade-container">
+      <header>
+        <h1>🕹️ CYBER ATTACK ARCADE</h1>
+        <h2>CABINET 01: SQL INJECTION DATA LEAK</h2>
+        <p class="objective">
+          OBJECTIVE: Bypass authentication to dump the restricted user database.
+        </p>
+      </header>
+
+      <div class="instructions-card">
+        <h3>🕹️ HOW TO PLAY</h3>
+        <ul>
+          <li>
+            <strong>The Goal:</strong> Force the SQL query to evaluate to
+            <span class="highlight">TRUE</span> so the database dumps its data.
+          </li>
+          <li>
+            <strong>The Vulnerability:</strong> The password field doesn't clean
+            or escape special characters like single quotes (<span
+              class="highlight"
+              >'</span
+            >).
+          </li>
+          <li>
+            <strong>Try This Payload:</strong> Type
+            <code class="code-leak">' OR 1=1 --</code> into the password field
+            and hit execute.
+          </li>
+        </ul>
+      </div>
+
+      <div class="game-floor">
+        <div class="cabinet-half frontend-panel">
+          <h3>VULNERABLE ADMIN PORTAL</h3>
+          <div class="login-box">
+            <div class="input-group">
+              <label>Username:</label>
+              <input
+                type="text"
+                id="username"
+                placeholder="admin"
+                value="admin"
+              />
+            </div>
+            <div class="input-group">
+              <label>Password:</label>
+              <input
+                type="text"
+                id="password"
+                placeholder="Enter password or payload..."
+              />
+            </div>
+            <button id="submit-btn">EXECUTE ATTACK</button>
+          </div>
+          <div id="terminal-feedback" class="feedback-box">
+            System Idle. Awaiting payload...
+          </div>
+        </div>
+
+        <div class="cabinet-half backend-panel">
+          <h3>LIVE SYSTEM LOGS & QUERY VISUALIZER</h3>
+          <div class="query-box">
+            <code
+              >SELECT * FROM users WHERE username = '<span id="query-user"
+                >admin</span
+              >' AND password = '<span id="query-pass"></span>';</code
+            >
+          </div>
+
+          <h3>SERVER DATABASE STATUS</h3>
+          <div id="db-vault" class="db-vault locked">
+            <div class="vault-status">🔒 DATABASE LOCKED</div>
+            <table id="data-table" class="hidden">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Cleartext Password</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>admin</td>
+                  <td>Administrator</td>
+                  <td>SuperSecret99!</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>ceo_bob</td>
+                  <td>Executive</td>
+                  <td>Winter2026!</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>db_admin</td>
+                  <td>SysOps</td>
+                  <td>p@ssword1234</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-container">
+        <button id="intel-toggle-btn">
+          📡 FETCH SYSTEM INTEL (DEFINITIONS)
+        </button>
+        <div id="intel-content" class="intel-content hidden">
+          <div class="intel-grid">
+            <div class="intel-column">
+              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <p>
+                This app is vulnerable to <strong>SQL Injection (SQLi)</strong>.
+                Because the input fields don't sanitize or clean your
+                characters, the single quote (<code>'</code>) breaks out of the
+                intended data container and lets you write raw database code.
+              </p>
+              <p>
+                The characters <code>--</code> tell the database engine to
+                ignore the rest of the original query, completely skipping the
+                password verification check.
+              </p>
+            </div>
+            <div class="intel-column">
+              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
+              <p>
+                To patch this vulnerability, developers must use
+                <strong>Parameterized Queries</strong> (Prepared Statements).
+              </p>
+              <p>
+                Instead of stitching user input directly into the database
+                command string, parameterized queries treat user input strictly
+                as <em>data</em>, never executable code—rendering input like
+                <code>' OR 1=1</code> completely harmless.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Attack Arcade - Ransomware</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="arcade-container">
+      <header>
+        <h1>🕹️ CYBER ATTACK ARCADE</h1>
+        <h2>CABINET 03: RANSOMWARE CLOCK</h2>
+        <p class="objective">
+          OBJECTIVE: Deploy network isolation defenses before the automated
+          malware encrypts the entire file server.
+        </p>
+      </header>
+
+      <div class="instructions-card">
+        <h3>🕹️ HOW TO PLAY</h3>
+        <ul>
+          <li>
+            <strong>The Threat:</strong> A piece of Ransomware is actively
+            encrypting your server files using automated background loops.
+          </li>
+          <li>
+            <strong>The Mission:</strong> Analyze the live network log, find the
+            C2 callback address, and type the domain name into the Incident
+            Response Console to deploy the kill-switch.
+          </li>
+          <li>
+            <strong>Try This Payload:</strong> Type
+            <code class="code-leak">sinkhole.wanna-kill.local</code> into the
+            input box and hit activate defense.
+          </li>
+        </ul>
+      </div>
+
+      <div class="game-floor">
+        <div class="cabinet-half frontend-panel">
+          <div class="panel-header">
+            <h3>📁 CORPORATE FILE SERVER</h3>
+            <div id="countdown-timer">00:30</div>
+          </div>
+
+          <div class="server-status-bar" id="status-display">
+            ⚠️ THREAT DETECTED: ENCRYPTION IN PROGRESS
+          </div>
+
+          <div class="file-grid" id="file-system">
+            <div class="file-item" id="f1">📄 financials.xlsx</div>
+            <div class="file-item" id="f2">📄 payroll_2026.csv</div>
+            <div class="file-item" id="f3">📄 core_source.git</div>
+            <div class="file-item" id="f4">📄 network_map.pdf</div>
+            <div class="file-item" id="f5">📄 database_backup.bak</div>
+            <div class="file-item" id="f6">📄 executive_brief.docx</div>
+          </div>
+        </div>
+
+        <div class="cabinet-half backend-panel">
+          <h3>📡 LIVE MALWARE MEMORY LOG</h3>
+          <div class="memory-box">
+            <code>[INIT] Executing crypto routine...</code><br />
+            <code>[INFO] Key generated via RSA-2048...</code><br />
+            <code>[WARN] Checking internet connectivity...</code><br />
+            <code
+              >[LIVE] Querying C2 Kill-Switch Check:
+              <span style="color: #ffcc00; font-weight: bold"
+                >sinkhole.wanna-kill.local</span
+              ></code
+            >
+          </div>
+
+          <h3>🛡️ INCIDENT RESPONSE CONSOLE</h3>
+          <div class="ir-box">
+            <div class="input-group">
+              <label>Register Kill-Switch Domain / Isolate Network:</label>
+              <input
+                type="text"
+                id="killswitch-input"
+                placeholder="Enter domain or emergency command..."
+              />
+            </div>
+            <button id="defend-btn">DEPLOY COUNTERMEASURE</button>
+          </div>
+          <div id="terminal-feedback" class="feedback-box">
+            System listening. Awaiting response triage...
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-container">
+        <button id="intel-toggle-btn">
+          📡 FETCH SYSTEM INTEL (DEFINITIONS)
+        </button>
+        <div id="intel-content" class="intel-content hidden">
+          <div class="intel-grid">
+            <div class="intel-column">
+              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <p>
+                This mimics a real-world automated
+                <strong>Ransomware encryption routine</strong> (inspired by the
+                famous WannaCry outbreak). Ransomware strains navigate the local
+                filesystem using fast algorithmic file walking loops,
+                substituting native file formats with heavily encrypted
+                versions.
+              </p>
+              <p>
+                Many poorly engineered strains include hardcoded "Kill-Switch"
+                domains to verify internet connectivity before deploying. If the
+                malware successfully contacts that domain, it halts itself.
+              </p>
+            </div>
+            <div class="intel-column">
+              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
+              <p>
+                Security researchers defeat outbreaks by registering these
+                domains to a safe <strong>Sinkhole Server</strong>, tricking the
+                malware into thinking it needs to shut its loop down safely.
+              </p>
+              <p>
+                In systemic enterprise architecture, defenders counter automated
+                ransomware via modern
+                <strong>EDR (Endpoint Detection & Response)</strong> policies
+                that automatically detect mass file manipulation patterns and
+                instantly quarantine the machine off the network fabric.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

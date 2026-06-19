@@ -1,0 +1,162 @@
+:root {
+  --bg-color: #080a0c;
+  --card-bg: #111418;
+  --neon-blue: #00d2ff;
+  --neon-green: #00ff66;
+  --text-color: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image:
+    linear-gradient(rgba(18, 24, 32, 0.5) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(18, 24, 32, 0.5) 2px, transparent 2px);
+  background-size: 30px 30px;
+  color: var(--text-color);
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.lobby-container {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.arcade-marquee h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  text-shadow:
+    0 0 10px var(--neon-blue),
+    0 0 20px var(--neon-blue);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #ffcc00;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-bottom: 50px;
+}
+
+.arcade-hall {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.cabinet-card {
+  background: var(--card-bg);
+  border: 3px solid #232931;
+  border-radius: 12px;
+  width: 320px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card-sqli:hover {
+  border-color: var(--neon-blue);
+  transform: translateY(-5px);
+}
+.card-xss:hover {
+  border-color: var(--neon-green);
+  transform: translateY(-5px);
+}
+
+.locked-cabinet {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.cabinet-screen {
+  background: #000;
+  border: 2px solid #1a1f26;
+  border-radius: 6px;
+  padding: 20px;
+  min-height: 200px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.cabinet-screen h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+.card-sqli h2 {
+  color: var(--neon-blue);
+  margin: 0 0 15px 0;
+  font-size: 1.4rem;
+}
+.card-xss h2 {
+  color: var(--neon-green);
+  margin: 0 0 15px 0;
+  font-size: 1.4rem;
+}
+.locked-cabinet h2 {
+  color: #a0aec0;
+  margin: 0 0 15px 0;
+  font-size: 1.4rem;
+}
+
+.desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.insert-coin-btn {
+  display: block;
+  text-decoration: none;
+  background: #1a1f26;
+  border: 2px solid #4a5568;
+  color: #fff;
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 6px;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card-sqli .insert-coin-btn:hover {
+  background: var(--neon-blue);
+  border-color: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+.card-xss .insert-coin-btn:hover {
+  background: var(--neon-green);
+  border-color: var(--neon-green);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+
+.coming-soon {
+  cursor: not-allowed;
+  background: #0d0f12;
+  color: #4a5568;
+  border-color: #2d3748;
+}
+
+footer {
+  margin-top: 60px;
+  font-size: 0.8rem;
+  color: #4a5568;
+}

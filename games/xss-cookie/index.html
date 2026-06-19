@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Attack Arcade - XSS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="arcade-container">
+      <header>
+        <h1>🕹️ CYBER ATTACK ARCADE</h1>
+        <h2>CABINET 02: STORED XSS COOKIE SNATCHER</h2>
+        <p class="objective">
+          OBJECTIVE: Inject JavaScript into the guestbook to hijack the user's
+          active session cookie.
+        </p>
+      </header>
+
+      <div class="instructions-card">
+        <h3>🕹️ HOW TO PLAY</h3>
+        <ul>
+          <li>
+            <strong>The Goal:</strong> Force a victim's browser to execute code
+            that transmits their private data back to you.
+          </li>
+          <li>
+            <strong>The Vulnerability:</strong> The guestbook accepts raw inputs
+            and displays them back to subsequent users without filtering HTML
+            tags.
+          </li>
+          <li>
+            <strong>Try This Payload:</strong> Type
+            <code class="code-leak">&lt;script&gt;steal()&lt;/script&gt;</code>
+            into the comment box and hit post.
+          </li>
+        </ul>
+      </div>
+
+      <div class="game-floor">
+        <div class="cabinet-half frontend-panel">
+          <h3>VULNERABLE PUBLIC GUESTBOOK</h3>
+          <div class="comment-input-box">
+            <div class="input-group">
+              <label>Your Message:</label>
+              <textarea
+                id="comment-input"
+                placeholder="Type a friendly greeting or an XSS script..."
+              ></textarea>
+            </div>
+            <button id="post-btn">POST TO GUESTBOOK</button>
+          </div>
+
+          <h4>📋 LIVE COMMENTS FIELD</h4>
+          <div id="comments-stream">
+            <div class="comment"><strong>Bob:</strong> Cool web arcade! 🕹️</div>
+            <div class="comment">
+              <strong>Alice:</strong> Hello everyone! 👋
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-half backend-panel">
+          <h3>VICTIM BROWSER SIMULATOR</h3>
+          <div class="browser-sandbox">
+            <div class="browser-header">🌐 victim_session_chrome</div>
+            <div class="browser-body">
+              <p>
+                Status:
+                <span style="color: var(--neon-green)"
+                  >Viewing Guestbook...</span
+                >
+              </p>
+              <div id="cookie-asset" class="cookie-badge">
+                🍪 SESSION_ID=XYZ_ADMIN_TOKEN_777
+              </div>
+            </div>
+          </div>
+
+          <h3>📡 HACKER COMMAND VAULT (C2)</h3>
+          <div id="loot-vault" class="loot-vault locked">
+            <div class="vault-status">❌ NO STOLEN LOOT DETECTED</div>
+            <div id="stolen-data-log" class="hidden">
+              <p
+                style="
+                  color: var(--neon-green);
+                  font-weight: bold;
+                  margin-bottom: 5px;
+                "
+              >
+                🔥 LOOT EXFILTRATED SUCCESSFULLY:
+              </p>
+              <code id="loot-output"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-container">
+        <button id="intel-toggle-btn">
+          📡 FETCH SYSTEM INTEL (DEFINITIONS)
+        </button>
+        <div id="intel-content" class="intel-content hidden">
+          <div class="intel-grid">
+            <div class="intel-column">
+              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <p>
+                This is a
+                <strong>Stored Cross-Site Scripting (XSS)</strong> attack.
+                Because the guestbook saves raw inputs straight into its
+                database and drops them directly back onto the webpage, the
+                browser can't distinguish between your comment text and normal
+                website structure.
+              </p>
+              <p>
+                When the victim loads the page, their browser reads your input
+                as a legitimate request, executing the code invisibly in the
+                background while scraping their browser storage properties like
+                <code>document.cookie</code>.
+              </p>
+            </div>
+            <div class="intel-column">
+              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
+              <p>
+                To neutralize XSS vulnerabilities, frameworks must practice
+                strict
+                <strong>Output Encoding / Contextual Sanitization</strong>.
+              </p>
+              <p>
+                Before any user-generated data hits the DOM screen, the system
+                must convert hazardous code syntax entities into harmless text
+                literals (e.g., swapping <code>&lt;</code> out for HTML entity
+                equivalents like <code>&amp;lt;</code>), turning executable
+                scripts back into flat strings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Cyber Attack Arcade</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="lobby-container">
+      <header class="arcade-marquee">
+        <h1>🕹️ THE CYBER ATTACK ARCADE</h1>
+        <p class="subtitle">
+          INSERT COIN TO START INTERACTIVE MALWARE & VULNERABILITY EMULATIONS
+        </p>
+      </header>
+
+      <main class="arcade-hall">
+        <div class="cabinet-card card-sqli">
+          <div class="cabinet-screen">
+            <h3>CABINET 01</h3>
+            <h2>SQL INJECTION</h2>
+            <p class="desc">
+              Bypass system login parameters and force an unsecured database to
+              dump its cleartext tables.
+            </p>
+          </div>
+          <a href="games/sqli-leak/index.html" class="insert-coin-btn"
+            >START GAME</a
+          >
+        </div>
+
+        <div class="cabinet-card card-xss">
+          <div class="cabinet-screen">
+            <h3>CABINET 02</h3>
+            <h2>STORED XSS</h2>
+            <p class="desc">
+              Inject malicious JavaScript payloads into a guestbook to hijack
+              active web session cookies.
+            </p>
+          </div>
+          <a href="games/xss-cookie/index.html" class="insert-coin-btn"
+            >START GAME</a
+          >
+        </div>
+
+        <div class="cabinet-card card-sqli" style="border-color: #ff3333">
+          <div class="cabinet-screen">
+            <h3>CABINET 03</h3>
+            <h2 style="color: #ff3333">RANSOMWARE</h2>
+            <p class="desc">
+              Race against a ticking encryption clock to deploy a sinkhole
+              kill-switch domain before a total server system lockdown.
+            </p>
+          </div>
+          <a
+            href="games/ransomware-clock/index.html"
+            class="insert-coin-btn"
+            style="border-color: #ff3333"
+            onmouseover="
+              this.style.background = '#ff3333';
+              this.style.color = '#000';
+            "
+            onmouseout="
+              this.style.background = '#1a1f26';
+              this.style.color = '#fff';
+            "
+            >START GAME</a
+          >
+        </div>
+      </main>
+
+      <footer>
+        <p>Built with 💻 and 🔐 by Alexandra Blandon</p>
+      </footer>
+    </div>
+  </body>
+</html>
