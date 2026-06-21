@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Attack Arcade - Command Injection</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="arcade-container">
+      <header>
+        <a
+          href="../../index.html"
+          style="
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+          "
+        >
+          <button
+            style="
+              background: #1e293b;
+              color: #3b82f6;
+              border: 1px solid #3b82f6;
+              padding: 6px 12px;
+              font-family: monospace;
+              font-size: 0.8rem;
+              cursor: pointer;
+              border-radius: 4px;
+            "
+          >
+            ⬅️ RETURN TO ARCADE FLOOR (LOBBY)
+          </button>
+        </a>
+        <h1>🕹️ CYBER ATTACK ARCADE</h1>
+        <h2>CABINET 04: COMMAND INJECTION TERMINAL HIJACK</h2>
+        <p class="objective">
+          OBJECTIVE: Hijack the diagnostic ping utility to run native operating
+          system commands and expose the hidden root flag.
+        </p>
+      </header>
+
+      <div class="instructions-card">
+        <h3>🕹️ HOW TO PLAY</h3>
+        <ul>
+          <li>
+            <strong>The Setup:</strong> Administrators use this panel to test
+            connection latency to remote servers via the standard system
+            <code>ping</code> tool.
+          </li>
+          <li>
+            <strong>The Vulnerability:</strong> The backend script takes your
+            input address and passes it straight into a raw system terminal
+            execution pipeline without stripping separator characters.
+          </li>
+          <li>
+            <strong>Try This Payload:</strong> Type
+            <code class="code-leak">8.8.8.8; cat secret_flag.txt</code> to chain
+            a second hidden shell instruction onto the ping request!
+          </li>
+        </ul>
+      </div>
+
+      <div class="game-floor">
+        <div class="cabinet-half frontend-panel">
+          <h3>NETWORK DIAGNOSTIC CONSOLE</h3>
+          <div class="login-box">
+            <div
+              class="difficulty-toggle-container"
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #0d0f12;
+                padding: 8px 12px;
+                border: 1px dashed #3b82f6;
+              "
+            >
+              <span
+                style="font-weight: bold; font-size: 0.85rem; color: #3b82f6"
+                >🛡️ INPUT FILTER SANITIZATION:</span
+              >
+              <button
+                id="difficulty-toggle-btn"
+                style="
+                  width: auto;
+                  padding: 4px 10px;
+                  font-size: 0.75rem;
+                  background: #161a1f;
+                  color: #00ff66;
+                  border: 1px solid #00ff66;
+                  cursor: pointer;
+                  font-family: monospace;
+                "
+              >
+                EASY MODE (OFF)
+              </button>
+            </div>
+
+            <div class="input-group">
+              <label>Enter Host Target / IP Address:</label>
+              <input type="text" id="cmd-input" placeholder="e.g., 127.0.0.1" />
+            </div>
+            <button id="submit-btn" style="width: 100%; margin-top: 10px">
+              RUN DIAGNOSTIC TESTS
+            </button>
+          </div>
+          <div
+            id="terminal-feedback"
+            class="feedback-box"
+            style="margin-top: 20px"
+          >
+            System Idle. Awaiting routing command execution...
+          </div>
+        </div>
+
+        <div class="cabinet-half backend-panel">
+          <h3>LIVE SERVER TERMINAL OUTPUT (STDOUT)</h3>
+          <div
+            id="terminal-screen"
+            style="
+              background: #0d0f12;
+              padding: 15px;
+              border: 1px solid #3b82f6;
+              min-height: 220px;
+              margin-bottom: 20px;
+              border-radius: 4px;
+              font-family: monospace;
+              font-size: 0.85rem;
+              color: #00ff66;
+              overflow-y: auto;
+              text-align: left;
+              white-space: pre-wrap;
+              box-shadow: inset 0 0 10px rgba(0, 255, 102, 0.15);
+            "
+          >
+            root@vulnerable-web-server:~# _
+          </div>
+        </div>
+      </div>
+
+      <div class="intel-container">
+        <button id="intel-toggle-btn">
+          📡 FETCH SYSTEM INTEL (DEFINITIONS)
+        </button>
+        <div id="intel-content" class="intel-content hidden">
+          <div class="intel-grid">
+            <div class="intel-column">
+              <h4>💀 THE MECHANICS: THE HIJACKED ROUTE</h4>
+              <p>
+                This environment is vulnerable to
+                <strong>OS Command Injection</strong>. Think of this web
+                application like a
+                <strong
+                  >Delivery Driver with an automated checklist clipboard</strong
+                >.
+              </p>
+              <p>
+                The programmer hardcoded a strict template rule on their
+                clipboard:
+                <em
+                  >"Drive to address [ USER INPUT ] and drop off the
+                  package."</em
+                >
+              </p>
+              <p>
+                When you input a standard address, everything works fine. But
+                when you introduce command separators like a semicolon
+                (<code>;</code>) or a pipe (<code>|</code>), you split the
+                driver's brain. You rewrite the clipboard to say:
+                <em
+                  >"Drive to Main St; then break into the office and clone the
+                  records."</em
+                >
+                Because it's on the official clipboard, the server blindly
+                complies!
+              </p>
+            </div>
+
+            <div class="intel-column">
+              <h4>🔥 THE FLUID PIPELINE: SHELL CONCATENATION</h4>
+              <p>
+                In server architectures, tools like <code>ping</code> are native
+                low-level system software. Web applications cannot run them
+                natively inside the website code; they must spawn a hidden
+                background operating system shell (like bash or cmd.exe) to
+                handle it.
+              </p>
+              <p>
+                <strong
+                  >The Vulnerable Server-Side Code looks like this:</strong
+                >
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 10px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #ff8888;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ❌ INSECURE EXECUTION PIPELINE
+// Appends raw string straight to the native shell
+String command = "ping -c 2 " + userInput;
+Runtime.getRuntime().exec(command);</pre
+              >
+              <p>
+                Because your text isn't sanitized, typing a separator commands
+                the shell engine to cleanly terminate the <code>ping</code> test
+                early and execute your second command with the security
+                permissions of the web server itself!
+              </p>
+            </div>
+
+            <div class="intel-column">
+              <h4>🛡️ THE SECURE DEFENSE: RIGID API ARRAY ARGS</h4>
+              <p>
+                To fully neutralize shell injection vectors, secure applications
+                stop passing raw strings directly into background runtime
+                command shells. Instead, developers pass parameters through a
+                strict <strong>Argument Array API</strong>.
+              </p>
+              <p>
+                <strong>The Secure Patch looks like this:</strong>
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 10px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #00ff66;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ✅ SECURE HOOK: Non-Shell Argument Array
+// The process handles parameters strictly as data values
+String[] commandArray = {"/bin/ping", "-c", "2", userInput};
+ProcessBuilder pb = new ProcessBuilder(commandArray);
+pb.start();</pre
+              >
+              <p>
+                By separating the executable path from its arguments array, the
+                operating system kernel handles your text inputs strictly as
+                literal address targets—never as active code operations. If you
+                pass a semicolon, the engine safely throws a "host name invalid"
+                error rather than spawning a terminal window!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
