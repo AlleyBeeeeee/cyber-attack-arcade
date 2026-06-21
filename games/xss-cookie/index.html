@@ -3,17 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cyber Attack Arcade - XSS</title>
+    <title>Cyber Attack Arcade - Stored XSS</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a
+      href="../../index.html"
+      style="text-decoration: none; display: inline-block; margin-bottom: 15px"
+    >
+      <button
+        style="
+          background: #1e293b;
+          color: #3b82f6;
+          border: 1px solid #3b82f6;
+          padding: 6px 12px;
+          font-family: monospace;
+          font-size: 0.8rem;
+          cursor: pointer;
+          border-radius: 4px;
+        "
+      >
+        ⬅️ RETURN TO ARCADE FLOOR (LOBBY)
+      </button>
+    </a>
     <div class="arcade-container">
       <header>
         <h1>🕹️ CYBER ATTACK ARCADE</h1>
         <h2>CABINET 02: STORED XSS COOKIE SNATCHER</h2>
         <p class="objective">
-          OBJECTIVE: Inject JavaScript into the guestbook to hijack the user's
-          active session cookie.
+          OBJECTIVE: Inject a malicious script into the guestbook to hijack user
+          session cookies.
         </p>
       </header>
 
@@ -21,18 +40,19 @@
         <h3>🕹️ HOW TO PLAY</h3>
         <ul>
           <li>
-            <strong>The Goal:</strong> Force a victim's browser to execute code
-            that transmits their private data back to you.
+            <strong>The Goal:</strong> Force the victim's browser to execute
+            JavaScript code that reads their private session credentials.
           </li>
           <li>
-            <strong>The Vulnerability:</strong> The guestbook accepts raw inputs
-            and displays them back to subsequent users without filtering HTML
-            tags.
+            <strong>The Vulnerability:</strong> The comment guestbook displays
+            text directly to the page without filtering out HTML tags.
           </li>
           <li>
             <strong>Try This Payload:</strong> Type
-            <code class="code-leak">&lt;script&gt;steal()&lt;/script&gt;</code>
-            into the comment box and hit post.
+            <code class="code-leak"
+              >&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code
+            >
+            and submit it.
           </li>
         </ul>
       </div>
@@ -40,62 +60,121 @@
       <div class="game-floor">
         <div class="cabinet-half frontend-panel">
           <h3>VULNERABLE PUBLIC GUESTBOOK</h3>
-          <div class="comment-input-box">
+          <div class="login-box">
+            <div
+              class="difficulty-toggle-container"
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #0d0f12;
+                padding: 8px 12px;
+                border: 1px dashed #3b82f6;
+              "
+            >
+              <span
+                style="font-weight: bold; font-size: 0.85rem; color: #3b82f6"
+                >🛡️ FIREWALL MODE:</span
+              >
+              <button
+                id="difficulty-toggle-btn"
+                style="
+                  width: auto;
+                  padding: 4px 10px;
+                  font-size: 0.75rem;
+                  background: #161a1f;
+                  color: #00ff66;
+                  border: 1px solid #00ff66;
+                  cursor: pointer;
+                  font-family: monospace;
+                "
+              >
+                EASY MODE (OFF)
+              </button>
+            </div>
+
             <div class="input-group">
-              <label>Your Message:</label>
+              <label>Leave a Public Comment:</label>
               <textarea
                 id="comment-input"
-                placeholder="Type a friendly greeting or an XSS script..."
+                rows="3"
+                placeholder="Type a friendly message or payload..."
+                style="
+                  width: 100%;
+                  background: #0d0f12;
+                  color: #fff;
+                  border: 1px solid #334155;
+                  padding: 8px;
+                  font-family: monospace;
+                  resize: none;
+                "
               ></textarea>
             </div>
-            <button id="post-btn">POST TO GUESTBOOK</button>
+            <button id="submit-btn" style="width: 100%; margin-top: 10px">
+              POST TO GUESTBOOK
+            </button>
           </div>
-
-          <h4>📋 LIVE COMMENTS FIELD</h4>
-          <div id="comments-stream">
-            <div class="comment"><strong>Bob:</strong> Cool web arcade! 🕹️</div>
-            <div class="comment">
-              <strong>Alice:</strong> Hello everyone! 👋
-            </div>
+          <div
+            id="terminal-feedback"
+            class="feedback-box"
+            style="margin-top: 20px"
+          >
+            System Idle. Awaiting payload submission...
           </div>
         </div>
 
         <div class="cabinet-half backend-panel">
-          <h3>VICTIM BROWSER SIMULATOR</h3>
-          <div class="browser-sandbox">
-            <div class="browser-header">🌐 victim_session_chrome</div>
-            <div class="browser-body">
-              <p>
-                Status:
-                <span style="color: var(--neon-green)"
-                  >Viewing Guestbook...</span
-                >
-              </p>
-              <div id="cookie-asset" class="cookie-badge">
-                🍪 SESSION_ID=XYZ_ADMIN_TOKEN_777
-              </div>
+          <h3>LIVE GUESTBOOK FEED (RENDERED HTML)</h3>
+          <div
+            id="guestbook-feed"
+            style="
+              background: #0d0f12;
+              padding: 15px;
+              border: 1px solid #334155;
+              min-height: 80px;
+              margin-bottom: 20px;
+              border-radius: 4px;
+            "
+          >
+            <div
+              class="comment"
+              style="
+                border-bottom: 1px dashed #232931;
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+                color: #94a3b8;
+              "
+            >
+              <strong>User404:</strong> Awesome site! Love the retro arcade
+              games!
             </div>
           </div>
 
-          <h3>📡 HACKER COMMAND VAULT (C2)</h3>
-          <div id="loot-vault" class="loot-vault locked">
-            <div class="vault-status">❌ NO STOLEN LOOT DETECTED</div>
-            <div id="stolen-data-log" class="hidden">
-              <p
-                style="
-                  color: var(--neon-green);
-                  font-weight: bold;
-                  margin-bottom: 5px;
-                "
-              >
-                🔥 LOOT EXFILTRATED SUCCESSFULLY:
-              </p>
-              <code id="loot-output"></code>
-            </div>
+          <h3>ATTACKER CONTROL CONSOLE (STOLEN CREDENTIALS)</h3>
+          <div id="db-vault" class="db-vault locked">
+            <div class="vault-status">🔒 NO COOKIES EXFILTRATED</div>
+            <table id="data-table" class="hidden">
+              <thead>
+                <tr>
+                  <th>Victim User</th>
+                  <th>Stolen Session Cookie Object</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>admin_portal_user</td>
+                  <td style="color: #ff3333; font-family: monospace">
+                    sess_id=9f823ba7c110e9e2...
+                  </td>
+                  <td style="color: #00ff66">ACTIVE SESSION HIJACKED</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-
       <div class="intel-container">
         <button id="intel-toggle-btn">
           📡 FETCH SYSTEM INTEL (DEFINITIONS)
@@ -103,35 +182,114 @@
         <div id="intel-content" class="intel-content hidden">
           <div class="intel-grid">
             <div class="intel-column">
-              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <h4>💀 THE MECHANICS: THE BULLETIN BOARD TRICK</h4>
               <p>
-                This is a
-                <strong>Stored Cross-Site Scripting (XSS)</strong> attack.
-                Because the guestbook saves raw inputs straight into its
-                database and drops them directly back onto the webpage, the
-                browser can't distinguish between your comment text and normal
-                website structure.
+                Think of this guestbook like a
+                <strong>Community Bulletin Board</strong>. Normally, users pin
+                harmless paper notes to it. But because the system doesn't
+                inspect what you pin, you sneakily pin an active tracking device
+                disguised as a index card.
               </p>
               <p>
-                When the victim loads the page, their browser reads your input
-                as a legitimate request, executing the code invisibly in the
-                background while scraping their browser storage properties like
-                <code>document.cookie</code>.
+                When other completely innocent visitors walk up to read the
+                board, the device automatically activates, reads their private
+                browser data, and secretly beams it back to the attacker!
               </p>
+              <ul
+                style="
+                  line-height: 1.5;
+                  font-size: 0.85rem;
+                  padding-left: 15px;
+                  color: #cbd5e1;
+                "
+              >
+                <li>
+                  <strong>Stored Vector:</strong> The malicious code is saved
+                  directly into the database, lying in wait for victims.
+                </li>
+                <li>
+                  <strong>The Target:</strong> Innocent users who are simply
+                  browsing the page normally.
+                </li>
+              </ul>
             </div>
+
             <div class="intel-column">
-              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
+              <h4>🎭 THE BYPASS: WHY BLACKLISTING FAILS</h4>
               <p>
-                To neutralize XSS vulnerabilities, frameworks must practice
-                strict
-                <strong>Output Encoding / Contextual Sanitization</strong>.
+                When you activate <strong>Hard Mode</strong>, the firewall acts
+                like a basic gatekeeper looking for the word
+                <code>&lt;script&gt;</code>.
               </p>
               <p>
-                Before any user-generated data hits the DOM screen, the system
-                must convert hazardous code syntax entities into harmless text
-                literals (e.g., swapping <code>&lt;</code> out for HTML entity
-                equivalents like <code>&amp;lt;</code>), turning executable
-                scripts back into flat strings.
+                To sneak past it, we wore a disguise using an image tag:
+                <code style="color: #ffcc00"
+                  >&lt;img src="fake.jpg" onerror="..."&gt;</code
+                >. The firewall sees no script tags, thinks it's a normal image,
+                and lets it pass.
+              </p>
+              <p>
+                Once rendered on screen, the browser tries to draw the fake
+                image, throws a data error, and immediately trips your hidden
+                <strong><code>onerror</code></strong> instruction, forcing the
+                browser to run your code anyway!
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 10px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #ff8888;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ❌ INSECURE INNERHTML ENGINES
+// Blindly compiles strings into active browser elements
+document.getElementById("feed").innerHTML = userInput;</pre
+              >
+            </div>
+
+            <div class="intel-column">
+              <h4>🛡️ THE SECURE DEFENSE: TEXT ENCODING</h4>
+              <p>
+                To fix this permanently, production applications utilize
+                <strong
+                  >Contextual Output Encoding (HTML Entity Sanitization)</strong
+                >
+                right before printing data to a browser layout.
+              </p>
+              <p>
+                Instead of allowing raw angle brackets to slip into the layout
+                engine, specialized systems rewrite formatting symbols into
+                neutral, flat structural text entities.
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 10px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #00ff66;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ✅ SECURE SYSTEM ELEMENT RENDERING
+// Neutralizes brackets into harmless string literals
+let safeText = userInput.replace(/&lt;/g, "&amp;lt;").replace(/&gt;/g, "&amp;gt;");
+element.textContent = safeText;</pre
+              >
+              <p>
+                The browser instantly recognizes that it is reading data to
+                display rather than layout rules to execute. The script tag
+                prints safely on the screen as harmless plain text, completely
+                neutralizing the exploit!
               </p>
             </div>
           </div>

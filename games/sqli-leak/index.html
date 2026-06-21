@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="../../index.html" style="text-decoration: none; display: inline-block; margin-bottom: 15px;">
+        <button style="background: #1e293b; color: #3b82f6; border: 1px solid #3b82f6; padding: 6px 12px; font-family: monospace; font-size: 0.8rem; cursor: pointer; border-radius: 4px;">
+            ⬅️ RETURN TO ARCADE FLOOR (LOBBY)
+        </button>
+    </a>
     <div class="arcade-container">
       <header>
         <h1>🕹️ CYBER ATTACK ARCADE</h1>
@@ -42,6 +47,39 @@
         <div class="cabinet-half frontend-panel">
           <h3>VULNERABLE ADMIN PORTAL</h3>
           <div class="login-box">
+            <div
+              class="difficulty-toggle-container"
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #0d0f12;
+                padding: 8px 12px;
+                border: 1px dashed #3b82f6;
+              "
+            >
+              <span
+                style="font-weight: bold; font-size: 0.85rem; color: #3b82f6"
+                >🛡️ FIREWALL MODE:</span
+              >
+              <button
+                id="difficulty-toggle-btn"
+                style="
+                  width: auto;
+                  padding: 4px 10px;
+                  font-size: 0.75rem;
+                  background: #161a1f;
+                  color: #00ff66;
+                  border: 1px solid #00ff66;
+                  cursor: pointer;
+                  font-family: monospace;
+                "
+              >
+                EASY MODE (OFF)
+              </button>
+            </div>
+
             <div class="input-group">
               <label>Username:</label>
               <input
@@ -120,33 +158,95 @@
         <div id="intel-content" class="intel-content hidden">
           <div class="intel-grid">
             <div class="intel-column">
-              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <h4>💀 THE ATTACK MECHANICS (WHAT HAPPENED?)</h4>
               <p>
-                This app is vulnerable to <strong>SQL Injection (SQLi)</strong>.
-                Because the input fields don't sanitize or clean your
-                characters, the single quote (<code>'</code>) breaks out of the
-                intended data container and lets you write raw database code.
+                This application is vulnerable to
+                <strong>Insecure Code Concatenation</strong>. When you input raw
+                characters like a single quote (<code>'</code>), the SQL
+                database interpreter cannot distinguish where your user inputs
+                end and where the application's native administrative source
+                commands begin.
               </p>
               <p>
-                The characters <code>--</code> tell the database engine to
-                ignore the rest of the original query, completely skipping the
-                password verification check.
+                <strong
+                  >The Vulnerable Backend Code Structure looks like
+                  this:</strong
+                >
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 12px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #ff8888;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ❌ VULNERABLE APPROACH: Direct Concatenation
+String query = "SELECT * FROM users WHERE pass = '" + userInput + "'";
+Statement stmt = connection.createStatement();
+ResultSet rs = stmt.executeQuery(query);</pre
+              >
+              <p>
+                Because the variables are stitched directly together as a raw
+                text string, typing <code>' OR 1=1 --</code> actively alters the
+                logical truth tree of the engine execution pipeline, evaluating
+                the backend query to a global <code>TRUE</code> state and
+                forcing an unintended table dump.
               </p>
             </div>
+
             <div class="intel-column">
-              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
-              <p>
-                To patch this vulnerability, developers must use
-                <strong>Parameterized Queries</strong> (Prepared Statements).
-              </p>
-              <p>
-                Instead of stitching user input directly into the database
-                command string, parameterized queries treat user input strictly
-                as <em>data</em>, never executable code—rendering input like
-                <code>' OR 1=1</code> completely harmless.
-              </p>
+                        <h4>💀 THE MECHANICS: THE TRICK SLIP ANALOGY</h4>
+                        <p>
+                            Think of this database like an <strong>Automated Bank Teller Machine</strong>. When you log in, you are slipping a piece of paper into a slot. The machine blindly takes your text and drops it into a pre-written template sentence:
+                        </p>
+                        <blockquote style="background: #0d0f12; padding: 10px; border-left: 3px solid #ffcc00; margin: 10px 0; font-size: 0.85rem; color: #cbd5e1;">
+                            "Look inside the vault for a secure data box belonging to User: <strong>[ YOUR INPUT ]</strong>"
+                        </blockquote>
+                        <p>
+                            When you type a normal password, it works perfectly. But when you type a payload like <code style="color: #ffcc00;">' OR 1=1 --</code>, you trick the machine's logic:
+                        </p>
+                        <ul>
+                            <li><strong>The Quote (<code>'</code>)</strong> closes the password box early. It tells the machine: <em>"The text ends right here."</em></li>
+                            <li><strong>The <code>OR 1=1</code></strong> adds a universal math truth. Since 1 always equals 1, the entire logical sentence becomes <strong>TRUE</strong>.</li>
+                            <li><strong>The Dashes (<code>--</code>)</strong> act as an eraser, telling the database compiler to completely ignore the rest of the original secure password checks.</li>
+                        </ul>
+                        <p>
+                            The machine's brain gets confused by your grammar trick, turns off the security locks, and dumps the entire vault data onto the floor!
+                        </p>
+                    </div>
+                    
+                    <div class="intel-column">
+                        <h4>🛡️ THE SECURE DEFENSE: PRE-LOCKED SLOTS</h4>
+                        <p>
+                            To secure a corporate application, developers use <strong>Parameterized Queries (Prepared Statements)</strong>. 
+                        </p>
+                        <p>
+                            Going back to our bank machine analogy: Instead of giving you a blank piece of paper where you can write any trick sentence you want, the bank chains a hard plastic card to the desk with a tiny, strictly cut box that only fits text characters.
+                        </p>
+                        <p>
+                            <strong>The Secure Patch Code looks like this:</strong>
+                        </p>
+                        <pre style="background: #0d0f12; padding: 12px; border-radius: 4px; font-size: 0.75rem; color: #00ff66; overflow-x: auto; font-family: monospace; border: 1px solid #232931; text-align: left;">
+// ✅ SECURE APPROACH: Parameterization (Pre-Compiled Template)
+String query = "SELECT * FROM users WHERE pass = ?";
+PreparedStatement pstmt = connection.prepareStatement(query);
+pstmt.setString(1, userInput); // Safe literal string conversion
+ResultSet rs = pstmt.executeQuery();</pre>
+                        <p>
+                            <strong>Why this completely solves the issue:</strong> 
+                            The placeholder question mark (<code>?</code>) tells the database engine to pre-compile the layout of the sentence *before* your text is ever processed. 
+                            The database treats whatever you type strictly as a flat, literal value—never as executable code syntax. Even if you pass <code>' OR 1=1 --</code>, the system safely searches for a user whose literal password string matches those exact messy characters.
+                        </p>
+                    </div>
+
+                </div>
             </div>
-          </div>
         </div>
       </div>
     </div>

@@ -216,13 +216,11 @@ th {
   gap: 30px;
   flex-wrap: wrap;
 }
+
 .intel-column {
   flex: 1;
   min-width: 280px;
-}
-.intel-column h4 {
-  margin-top: 0;
-  letter-spacing: 1px;
+  text-align: left;
 }
 .intel-column h4:first-of-type {
   color: var(--neon-red);

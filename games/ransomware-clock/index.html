@@ -3,17 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cyber Attack Arcade - Ransomware</title>
+    <title>Cyber Attack Arcade - Ransomware Kill-Switch</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="arcade-container">
       <header>
+        <a
+          href="../../index.html"
+          style="
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
+          "
+        >
+          <button
+            style="
+              background: #1e293b;
+              color: #3b82f6;
+              border: 1px solid #3b82f6;
+              padding: 6px 12px;
+              font-family: monospace;
+              font-size: 0.8rem;
+              cursor: pointer;
+              border-radius: 4px;
+            "
+          >
+            ⬅️ RETURN TO ARCADE FLOOR (LOBBY)
+          </button>
+        </a>
         <h1>🕹️ CYBER ATTACK ARCADE</h1>
-        <h2>CABINET 03: RANSOMWARE CLOCK</h2>
+        <h2>CABINET 03: RANSOMWARE CRYPTO-LOCKER</h2>
         <p class="objective">
-          OBJECTIVE: Deploy network isolation defenses before the automated
-          malware encrypts the entire file server.
+          OBJECTIVE: Analyze active outbound network logs, isolate the malware's
+          hardcoded live-check domain, and register it to halt encryption
+          execution.
         </p>
       </header>
 
@@ -21,72 +45,164 @@
         <h3>🕹️ HOW TO PLAY</h3>
         <ul>
           <li>
-            <strong>The Threat:</strong> A piece of Ransomware is actively
-            encrypting your server files using automated background loops.
+            <strong>The Crisis:</strong> A live ransomware variant is actively
+            encrypting your file storage array.
           </li>
           <li>
-            <strong>The Mission:</strong> Analyze the live network log, find the
-            C2 callback address, and type the domain name into the Incident
-            Response Console to deploy the kill-switch.
+            <strong>The Vulnerability:</strong> The malware attempts an outbound
+            network check before running its payload. If the query gets a valid
+            response, the malware safely shuts down.
           </li>
           <li>
-            <strong>Try This Payload:</strong> Type
-            <code class="code-leak">sinkhole.wanna-kill.local</code> into the
-            input box and hit activate defense.
+            <strong>The Mission:</strong> Scan the real-time system logs, find
+            the suspicious domain, input it below, and hit register to deploy
+            the global sinkhole!
           </li>
         </ul>
       </div>
 
       <div class="game-floor">
         <div class="cabinet-half frontend-panel">
-          <div class="panel-header">
-            <h3>📁 CORPORATE FILE SERVER</h3>
-            <div id="countdown-timer">00:30</div>
-          </div>
+          <h3>INCIDENT DEFENSE PANEL</h3>
+          <div class="login-box">
+            <div
+              class="difficulty-toggle-container"
+              style="
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #0d0f12;
+                padding: 8px 12px;
+                border: 1px dashed #3b82f6;
+              "
+            >
+              <span
+                style="font-weight: bold; font-size: 0.85rem; color: #3b82f6"
+                >📊 PACKET PARSING MODE:</span
+              >
+              <button
+                id="difficulty-toggle-btn"
+                style="
+                  width: auto;
+                  padding: 4px 10px;
+                  font-size: 0.75rem;
+                  background: #161a1f;
+                  color: #00ff66;
+                  border: 1px solid #00ff66;
+                  cursor: pointer;
+                  font-family: monospace;
+                "
+              >
+                EASY MODE (CLEAN STREAM)
+              </button>
+            </div>
 
-          <div class="server-status-bar" id="status-display">
-            ⚠️ THREAT DETECTED: ENCRYPTION IN PROGRESS
-          </div>
+            <div class="progress-zone" style="margin-bottom: 20px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-weight: bold;
+                  margin-bottom: 5px;
+                  color: #ff3333;
+                "
+              >
+                <span>⚠️ ENCRYPTION PROGRESS:</span>
+                <span id="percentage-counter">0%</span>
+              </div>
+              <div
+                style="
+                  width: 100%;
+                  background: #161a1f;
+                  border: 1px solid #ff3333;
+                  height: 20px;
+                  border-radius: 2px;
+                  overflow: hidden;
+                "
+              >
+                <div
+                  id="progress-fill"
+                  style="
+                    width: 0%;
+                    height: 100%;
+                    background: repeating-linear-gradient(
+                      45deg,
+                      #ff3333,
+                      #ff3333 10px,
+                      #990000 10px,
+                      #990000 20px
+                    );
+                    transition: width 0.1s linear;
+                  "
+                ></div>
+              </div>
+            </div>
 
-          <div class="file-grid" id="file-system">
-            <div class="file-item" id="f1">📄 financials.xlsx</div>
-            <div class="file-item" id="f2">📄 payroll_2026.csv</div>
-            <div class="file-item" id="f3">📄 core_source.git</div>
-            <div class="file-item" id="f4">📄 network_map.pdf</div>
-            <div class="file-item" id="f5">📄 database_backup.bak</div>
-            <div class="file-item" id="f6">📄 executive_brief.docx</div>
+            <div class="input-group">
+              <label>Register Domain to Sinkhole:</label>
+              <input
+                type="text"
+                id="domain-input"
+                placeholder="example-malware-domain.com"
+              />
+            </div>
+            <button
+              id="submit-btn"
+              style="
+                width: 100%;
+                margin-top: 10px;
+                background: #990000;
+                border-color: #ff3333;
+              "
+            >
+              DEPLOY SINKHOLE REGISTER
+            </button>
+            <button
+              id="reset-btn"
+              style="
+                width: 100%;
+                margin-top: 8px;
+                background: #1e293b;
+                color: #cbd5e1;
+                border: 1px solid #475569;
+                font-size: 0.8rem;
+                padding: 4px;
+                cursor: pointer;
+              "
+            >
+              REBOOT SYSTEM COMPILER
+            </button>
+          </div>
+          <div
+            id="terminal-feedback"
+            class="feedback-box"
+            style="margin-top: 20px; color: #ffaa00"
+          >
+            ⚠️ CRITICAL WARNING: Cryptor executable initiated. Host files
+            compromising...
           </div>
         </div>
 
         <div class="cabinet-half backend-panel">
-          <h3>📡 LIVE MALWARE MEMORY LOG</h3>
-          <div class="memory-box">
-            <code>[INIT] Executing crypto routine...</code><br />
-            <code>[INFO] Key generated via RSA-2048...</code><br />
-            <code>[WARN] Checking internet connectivity...</code><br />
-            <code
-              >[LIVE] Querying C2 Kill-Switch Check:
-              <span style="color: #ffcc00; font-weight: bold"
-                >sinkhole.wanna-kill.local</span
-              ></code
-            >
-          </div>
-
-          <h3>🛡️ INCIDENT RESPONSE CONSOLE</h3>
-          <div class="ir-box">
-            <div class="input-group">
-              <label>Register Kill-Switch Domain / Isolate Network:</label>
-              <input
-                type="text"
-                id="killswitch-input"
-                placeholder="Enter domain or emergency command..."
-              />
-            </div>
-            <button id="defend-btn">DEPLOY COUNTERMEASURE</button>
-          </div>
-          <div id="terminal-feedback" class="feedback-box">
-            System listening. Awaiting response triage...
-          </div>
+          <h3>LIVE OUTBOUND PACKET ANALYZER</h3>
+          <div
+            id="network-stream"
+            style="
+              background: #0d0f12;
+              padding: 15px;
+              border: 1px solid #ff3333;
+              height: 250px;
+              margin-bottom: 20px;
+              border-radius: 4px;
+              font-family: monospace;
+              font-size: 0.8rem;
+              overflow-y: scroll;
+              white-space: pre-line;
+              text-align: left;
+              color: #a7f3d0;
+            "
+          ></div>
         </div>
       </div>
 
@@ -97,35 +213,78 @@
         <div id="intel-content" class="intel-content hidden">
           <div class="intel-grid">
             <div class="intel-column">
-              <h4>💀 THE ATTACK (WHAT HAPPENED?)</h4>
+              <h4>💀 THE MECHANICS: THE WANNA-CRY LEGACY</h4>
               <p>
-                This mimics a real-world automated
-                <strong>Ransomware encryption routine</strong> (inspired by the
-                famous WannaCry outbreak). Ransomware strains navigate the local
-                filesystem using fast algorithmic file walking loops,
-                substituting native file formats with heavily encrypted
-                versions.
+                This environment simulates the legendary 2017
+                <strong>WannaCry Ransomware emergency</strong>. WannaCry
+                paralyzed global corporate sectors, hospitals, and transit grids
+                overnight by leveraging an automated server-message SMB exploit
+                vector.
               </p>
               <p>
-                Many poorly engineered strains include hardcoded "Kill-Switch"
-                domains to verify internet connectivity before deploying. If the
-                malware successfully contacts that domain, it halts itself.
+                During code reverse-engineering, analysts noticed the malware
+                pinged an unassigned domain name before initiating encryption.
+                If it successfully reached out to that server, it immediately
+                stood down execution protocols.
               </p>
             </div>
+
             <div class="intel-column">
-              <h4>🛡️ THE DEFENSE (HOW TO FIX IT?)</h4>
+              <h4>🎭 THE MOTIVE: SANDBOX EVASION FAILURE</h4>
               <p>
-                Security researchers defeat outbreaks by registering these
-                domains to a safe <strong>Sinkhole Server</strong>, tricking the
-                malware into thinking it needs to shut its loop down safely.
+                Why would a hacker write a self-destruct mechanism into their
+                own weapon? They didn't intend for it to be easy to stop—the
+                domain check was meant to be a
+                <strong>Sandbox Evasion Device</strong>.
               </p>
               <p>
-                In systemic enterprise architecture, defenders counter automated
-                ransomware via modern
-                <strong>EDR (Endpoint Detection & Response)</strong> policies
-                that automatically detect mass file manipulation patterns and
-                instantly quarantine the machine off the network fabric.
+                Security researchers study hostile executables inside isolated
+                "Sandbox" testing environments. To study network capabilities,
+                Sandboxes automatically respond "YES" to every single domain
+                query out on the internet.
               </p>
+              <p>
+                The ransomware asked for a fake domain to see if it was being
+                watched inside a sandbox. If the domain answered, the malware
+                assumed it was being monitored by engineers and safely went to
+                sleep to avoid detection, inadvertently leaving a massive
+                emergency back door wide open!
+              </p>
+            </div>
+
+            <div class="intel-column">
+              <h4>🛡️ THE SECURE DEFENSE: SINKHOLING</h4>
+              <p>
+                When a safety specialist discovered the unmapped address in the
+                malware payload string, they quickly spent $10.69 to physically
+                purchase and host that domain space on the public web
+                hierarchy—a defensive maneuver known as **Network Sinkholing**.
+              </p>
+              <p>
+                Once the domain went live, millions of infected computers around
+                the globe received a valid network signal from the newly
+                purchased site, immediately short-circuiting the encryption
+                looping logic stack globally and saving countless enterprise
+                data networks.
+              </p>
+              <pre
+                style="
+                  background: #0d0f12;
+                  padding: 10px;
+                  border-radius: 4px;
+                  font-size: 0.75rem;
+                  color: #00ff66;
+                  overflow-x: auto;
+                  font-family: monospace;
+                  border: 1px solid #232931;
+                  text-align: left;
+                "
+              >
+// ✅ REAL-TIME SINKHOLE ROUTINE
+if (dnsLookup("iuqerfsodp9ifjaposdfjhgosurijfaewrwergwea.com") == ACTIVE) {
+    exit(0); // Kill-switch triggered! Disarm malware safely.
+}</pre
+              >
             </div>
           </div>
         </div>

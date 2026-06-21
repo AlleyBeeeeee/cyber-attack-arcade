@@ -16,38 +16,38 @@
       </header>
 
       <main class="arcade-hall">
-        <div class="cabinet-card card-sqli">
+        <div class="cabinet-card card-c1">
           <div class="cabinet-screen">
             <h3>CABINET 01</h3>
-            <h2>SQL INJECTION</h2>
+            <h2 class="c1-text">SQL INJECTION</h2>
             <p class="desc">
               Bypass system login parameters and force an unsecured database to
               dump its cleartext tables.
             </p>
           </div>
-          <a href="games/sqli-leak/index.html" class="insert-coin-btn"
+          <a href="games/sqli-leak/index.html" class="insert-coin-btn c1-btn"
             >START GAME</a
           >
         </div>
 
-        <div class="cabinet-card card-xss">
+        <div class="cabinet-card card-c2">
           <div class="cabinet-screen">
             <h3>CABINET 02</h3>
-            <h2>STORED XSS</h2>
+            <h2 class="c2-text">STORED XSS</h2>
             <p class="desc">
               Inject malicious JavaScript payloads into a guestbook to hijack
               active web session cookies.
             </p>
           </div>
-          <a href="games/xss-cookie/index.html" class="insert-coin-btn"
+          <a href="games/xss-cookie/index.html" class="insert-coin-btn c2-btn"
             >START GAME</a
           >
         </div>
 
-        <div class="cabinet-card card-sqli" style="border-color: #ff3333">
+        <div class="cabinet-card card-c3">
           <div class="cabinet-screen">
             <h3>CABINET 03</h3>
-            <h2 style="color: #ff3333">RANSOMWARE</h2>
+            <h2 class="c3-text">RANSOMWARE</h2>
             <p class="desc">
               Race against a ticking encryption clock to deploy a sinkhole
               kill-switch domain before a total server system lockdown.
@@ -55,16 +55,24 @@
           </div>
           <a
             href="games/ransomware-clock/index.html"
-            class="insert-coin-btn"
-            style="border-color: #ff3333"
-            onmouseover="
-              this.style.background = '#ff3333';
-              this.style.color = '#000';
-            "
-            onmouseout="
-              this.style.background = '#1a1f26';
-              this.style.color = '#fff';
-            "
+            class="insert-coin-btn c3-btn"
+            >START GAME</a
+          >
+        </div>
+
+        <div class="cabinet-card card-c4">
+          <div class="cabinet-screen">
+            <h3>CABINET 04</h3>
+            <h2 class="c4-text">TERMINAL HIJACK</h2>
+            <p class="desc">
+              Hijack a vulnerable server utility panel by chaining operating
+              system commands. Use hidden token characters to break logic
+              barriers and exfiltrate root keys.
+            </p>
+          </div>
+          <a
+            href="games/command-injection/index.html"
+            class="insert-coin-btn c4-btn"
             >START GAME</a
           >
         </div>
